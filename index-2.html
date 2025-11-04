@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Educar con Energía — ODS 7</title>
+  <meta name="description" content="Proyecto universitario ODS 7: Comunicación digital para impulsar la conciencia ambiental y el uso responsable de la energía."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;        /* azul profundo */
+      --card:#111836;      /* azul grisáceo */
+      --muted:#a8b3cf;     /* gris azulado */
+      --text:#ecf2ff;      /* casi blanco */
+      --primary:#ffd400;   /* amarillo ODS 7 */
+      --accent:#2fe6a2;    /* acento verde */
+      --danger:#ff5d5d;
+      --ok:#50fa7b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:linear-gradient(180deg, #070a18 0%, #0b1020 100%);} 
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(8px);
+      background:rgba(11,16,32,.7); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.5px}
+    .brand .logo{width:36px; height:36px; border-radius:10px; background:conic-gradient(from 210deg, var(--primary), #ffc400, #ffe36e, #fff6b0); box-shadow: 0 6px 14px rgba(255,212,0,.35)}
+    .menu{display:flex; gap:18px; flex-wrap:wrap}
+    .menu a{padding:8px 10px; border-radius:10px; color:var(--muted)}
+    .menu a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .hero{padding:72px 0 48px; position:relative; overflow:hidden}
+    .hero .grid{display:grid; grid-template-columns:1.2fr 1fr; gap:28px}
+    @media(max-width:920px){.hero .grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero h1{font-size:clamp(28px,3.2vw,46px); margin:0 0 12px; line-height:1.08}
+    .tag{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(255,212,0,.12); border:1px solid rgba(255,212,0,.35); color:#ffe888; font-weight:600; font-size:12px}
+    .lead{color:var(--muted); font-size:1.05rem}
+    .cta{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .btn{padding:12px 16px; border-radius:12px; font-weight:700; border:none; cursor:pointer}
+    .btn-primary{background:var(--primary); color:#111}
+    .btn-ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12)}
+    .media{aspect-ratio:16/10; border-radius:var(--radius); overflow:hidden; position:relative; background:radial-gradient(80% 80% at 70% 30%, rgba(255,212,0,.15), transparent), linear-gradient(120deg, rgba(47,230,162,.18), transparent 40%), #0e1328}
+    .media .panel{position:absolute; inset:0; display:grid; place-items:center}
+    .mock{width:82%; border-radius:16px; border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg,#161d3e,#0e1531); padding:18px}
+    .mock h3{margin:0 0 8px}
+    .badges{display:flex; gap:10px; flex-wrap:wrap}
+
+    section{scroll-margin-top:90px; padding:56px 0}
+    h2{font-size:clamp(22px,2.2vw,32px); margin:0 0 14px}
+    .subtitle{color:var(--muted); margin-top:-6px; margin-bottom:18px}
+
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+    @media(max-width:900px){.two{grid-template-columns:1fr}}
+
+    .kpi{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+    .kpi .item{padding:16px; border-radius:12px; background:#0e1531; border:1px solid rgba(255,255,255,.06)}
+    .kpi .item strong{font-size:22px}
+
+    .list{display:grid; gap:10px}
+    .list li{background:#0f1838; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.06)}
+
+    .table{width:100%; border-collapse:collapse}
+    .table th,.table td{padding:12px 10px; border-bottom:1px solid rgba(255,255,255,.08); text-align:left}
+    .table th{color:#c9d6ff; font-weight:700}
+
+    .gallery{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+    @media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.gallery{grid-template-columns:1fr}}
+    .thumb{aspect-ratio:16/10; border-radius:12px; background:linear-gradient(30deg, rgba(255,212,0,.18), rgba(47,230,162,.18)); border:1px solid rgba(255,255,255,.08)}
+
+    footer{padding:36px 0; color:var(--muted); border-top:1px solid rgba(255,255,255,.06)}
+    .grid-3{display:grid; grid-template-columns:2fr 1fr 1fr; gap:18px}
+    @media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+
+    /* Cookie banner */
+    .cookie{position:fixed; bottom:18px; right:18px; left:18px; background:#11193c; border:1px solid rgba(255,255,255,.12); padding:12px 14px; border-radius:14px; display:flex; gap:12px; align-items:flex-start; box-shadow:var(--shadow)}
+    .cookie p{margin:0; color:var(--muted)}
+    .cookie .actions{margin-left:auto; display:flex; gap:10px}
+
+    /* Simple progress bar component */
+    .progress{height:10px; background:#0a122f; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.08)}
+    .progress > span{display:block; height:100%; background:linear-gradient(90deg, var(--primary), #fff08a)}
+
+    /* Form */
+    .form{display:grid; gap:12px}
+    .form input, .form textarea, .form select{width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#0d1533; color:var(--text)}
+    .form small{color:var(--muted)}
+
+    .license{display:inline-flex; align-items:center; gap:8px; background:#0e1636; padding:8px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.1)}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); color:#d8e2ff}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo" aria-hidden="true"></div> <span>Educar con Energía · ODS 7</span></div>
+      <nav class="menu" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#investigacion">Investigación</a>
+        <a href="#propuesta">Propuesta</a>
+        <a href="#etica">Ciberseguridad y Ética</a>
+        <a href="#difusion">Difusión</a>
+        <a href="#impacto">Conclusiones</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="inicio" class="hero">
+    <div class="container grid">
+      <div class="card" style="padding:22px">
+        <span class="tag">⚡ ODS 7 · Energía asequible y no contaminante</span>
+        <h1>Comunicación digital para impulsar <span style="color:var(--primary)">la conciencia energética</span></h1>
+        <p class="lead">Proyecto universitario que educa, sensibiliza y moviliza a jóvenes mediante estrategias digitales (IA, RA, video e infografías) para promover hábitos sostenibles y acelerar la transición hacia energías limpias.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#investigacion">Ver Investigación</a>
+          <a class="btn btn-ghost" href="#propuesta">Explorar Propuesta</a>
+        </div>
+        <div class="kpi" style="margin-top:16px">
+          <div class="item"><strong>99%+</strong><br><small>Cobertura eléctrica en México (contexto)</small></div>
+          <div class="item"><strong>4+ redes</strong><br><small>Estrategia transmedia (IG, TikTok, YouTube, X)</small></div>
+          <div class="item"><strong>30+ fuentes</strong><br><small>Base académica y organismos internacionales</small></div>
+        </div>
+      </div>
+      <div class="media card">
+        <div class="panel">
+          <div class="mock">
+            <h3>Video representativo (demo)</h3>
+            <p class="lead">Inserta aquí tu video/carrusel: energías renovables, campus UDLAP, hábitos sostenibles.</p>
+            <div class="progress" aria-label="Progreso de producción del video" style="margin-top:10px"><span style="width:72%"></span></div>
+            <div class="badges" style="margin-top:12px">
+              <span class="pill">IA</span>
+              <span class="pill">Realidad Aumentada</span>
+              <span class="pill">Infografías</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- INVESTIGACIÓN -->
+  <section id="investigacion">
+    <div class="container">
+      <h2>Investigación</h2>
+      <p class="subtitle">Marco, objetivos, preguntas y síntesis de hallazgos vinculados al ODS 7.</p>
+      <div class="two">
+        <div class="card" style="padding:18px">
+          <h3>Objetivo general</h3>
+          <p>Analizar el papel de la comunicación en la difusión y apropiación social de las energías renovables en el marco del ODS 7.</p>
+          <h3 style="margin-top:14px">Objetivos específicos</h3>
+          <ul class="list">
+            <li>Evaluar cómo los medios abordan energías limpias y sostenibilidad.</li>
+            <li>Identificar narrativas mediáticas que influyen en la percepción social.</li>
+            <li>Proponer estrategias comunicacionales para sensibilización ciudadana.</li>
+          </ul>
+          <h3 style="margin-top:14px">Palabras clave</h3>
+          <p><span class="pill">Renewable energy</span> <span class="pill">Digital communication</span> <span class="pill">Environmental awareness</span></p>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Resumen</h3>
+          <p>México supera el 99% de cobertura eléctrica, pero muchas zonas rurales aún dependen de combustibles contaminantes. Además de retos tecnológicos, existen barreras de aceptación social y desinformación. La comunicación digital estratégica puede acelerar la adopción de prácticas sostenibles y tecnologías renovables.</p>
+          <table class="table" aria-label="Relación con ODS">
+            <thead><tr><th>Dimensión</th><th>Aporte</th></tr></thead>
+            <tbody>
+              <tr><td>ODS 7</td><td>Energía asequible, segura y sostenible.</td></tr>
+              <tr><td>ODS 4</td><td>Educación de calidad: alfabetización energética y mediática.</td></tr>
+              <tr><td>ODS 13</td><td>Acción por el clima mediante cambios de conducta.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two" style="margin-top:18px">
+        <div class="card" style="padding:18px">
+          <h3>Preguntas de investigación</h3>
+          <ol class="list">
+            <li>¿Qué papel juegan los medios en la promoción o freno del ODS 7 en México?</li>
+            <li>¿Cómo influye la representación mediática en la percepción social de las renovables?</li>
+            <li>¿Qué estrategias de comunicación mejoran la apropiación social de estos temas?</li>
+          </ol>
+          <h3 style="margin-top:14px">Datos e indicadores</h3>
+          <p class="subtitle">Indicadores sugeridos para la sección de resultados (se pueden reemplazar con datos reales del proyecto).</p>
+          <ul class="list">
+            <li>Tasa de alcance en redes (impresiones/seguidores).</li>
+            <li>CTR de contenidos educativos y tiempo de visualización.</li>
+            <li>Encuestas de percepción antes/después de la campaña.</li>
+            <li>Estimación de ahorro energético declarado por participantes.</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Cómo citar este sitio (APA)</h3>
+          <p><em>Cifuentes, D., Iglesias, I., Janeiro, J., &amp; Morales, M.</em> (2025). <em>Educar con energía: Comunicación digital para impulsar la conciencia ambiental y el ODS 7</em>. Sitio web de proyecto universitario (UDLAP).</p>
+          <h3 style="margin-top:14px">Fuentes (selección)</h3>
+          <ul class="list" style="max-height:240px; overflow:auto">
+            <li>Hudson, J., Iveson, K., &amp; Webber, S. (2025). <em>Acts of energy citizenship in community solar gardens</em>. Environmental Politics.</li>
+            <li>Suhendar, I., et al. (2025). <em>Prototype green energy system... Internet of Everything</em>. Eduvest.</li>
+            <li>HEC Paris (2024). <em>How can communication boost the adoption of renewable energy</em>.</li>
+            <li>EarthDay.org (2024). <em>Art and renewable energy are a power couple</em>.</li>
+            <li>Masera, O., &amp; Aguilar, J. (2020). <em>Renewable energy development in Mexico</em>. RSER.</li>
+            <li>García, A., et al. (2024). <em>Hidrógeno en sistemas híbridos</em>. Revista EIA.</li>
+            <!-- Añade aquí hasta completar 30+ fuentes -->
+          </ul>
+          <small>Nota: Incluye al menos 30 fuentes en orden alfabético y con hipervínculo.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPUESTA -->
+  <section id="propuesta">
+    <div class="container">
+      <h2>Propuesta de Innovación Digital</h2>
+      <p class="subtitle">Campaña educativa transmedia con tecnologías accesibles.</p>
+      <div class="two">
+        <div class="card" style="padding:18px">
+          <h3>Descripción</h3>
+          <p>Campaña digital en Instagram, TikTok, YouTube y X para enseñar hábitos de consumo responsable, explicar beneficios de renovables y activar participación juvenil. Se integran experiencias con IA, RA e infografías interactivas.</p>
+          <h3 style="margin-top:14px">Tipo de innovación</h3>
+          <p><strong>Educativa</strong> y <strong>social</strong> con soporte <strong>tecnológico</strong>.</p>
+          <h3 style="margin-top:14px">Tecnologías / herramientas</h3>
+          <ul class="list">
+            <li>IA (generación asistida de piezas, resúmenes, quizzes).</li>
+            <li>Realidad Aumentada (Adobe Aero) para piezas educativas en campus.</li>
+            <li>Producción de video (CapCut) e infografías (Canva/Adobe Express).</li>
+            <li>Micrositio web como hub de contenidos y resultados.</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Impacto esperado</h3>
+          <table class="table">
+            <thead><tr><th>Ámbito</th><th>Métrica ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td>Social</td><td>+30% conocimiento declarado (encuesta pre/post)</td></tr>
+              <tr><td>Ambiental</td><td>+20% adopción de eco‑hábitos (autorreporte)</td></tr>
+              <tr><td>Comunicación</td><td>Engagement &gt; 8% en IG/TikTok</td></tr>
+            </tbody>
+          </table>
+          <h3 style="margin-top:14px">Sostenibilidad y viabilidad</h3>
+          <p>Recursos de bajo costo, contenidos reutilizables, participación estudiantil, alianzas con áreas institucionales y licencias abiertas. Escalable a otras facultades/comunidades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTICA Y CIBERSEGURIDAD -->
+  <section id="etica">
+    <div class="container">
+      <h2>Ciberseguridad y Ética</h2>
+      <p class="subtitle">Principios, medidas y licenciamiento responsable.</p>
+      <div class="two">
+        <div class="card" style="padding:18px">
+          <h3>Declaración ética</h3>
+          <ul class="list">
+            <li>Transparencia: fuentes verificadas y divulgación de objetivos.</li>
+            <li>Privacidad: mínimos datos personales, anonimización en encuestas.</li>
+            <li>Responsabilidad: evitar desinformación y sensacionalismo.</li>
+            <li>Accesibilidad: lenguaje claro y diseño inclusivo.</li>
+          </ul>
+          <h3 style="margin-top:14px">Medidas de seguridad</h3>
+          <ul class="list">
+            <li>Aviso de cookies y política de privacidad.</li>
+            <li>Protección de formularios (honeypot) y validación.</li>
+            <li>Créditos de materiales y verificación de licencias.</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Licencias</h3>
+          <p class="license">🔒 Sitio y contenidos educativos bajo <strong>CC BY‑NC‑SA 4.0</strong></p>
+          <h4 style="margin-top:12px">Créditos de medios</h4>
+          <p>Usa imágenes/videos con licencias Creative Commons o propias; incluye autor, enlace y tipo de licencia en cada recurso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFUSIÓN -->
+  <section id="difusion">
+    <div class="container">
+      <h2>Difusión y Comunicación</h2>
+      <p class="subtitle">Estrategia transmedia y materiales educativos.</p>
+      <div class="two">
+        <div class="card" style="padding:18px">
+          <h3>Estrategia digital</h3>
+          <ul class="list">
+            <li>Instagram: infografías y carruseles explicativos.</li>
+            <li>TikTok: tips cortos de ahorro energético y mitos/realidades.</li>
+            <li>YouTube: cápsulas de 3–6 min con entrevistas y demos.</li>
+            <li>X (Twitter): datos clave y enlaces a fuentes confiables.</li>
+            <li>Boletín mensual y activaciones en campus.</li>
+          </ul>
+          <p style="margin-top:10px">Hashtags: <strong>#EducarConEnergía</strong> · <strong>#ODS7</strong> · <strong>#EnergíaSostenible</strong></p>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Galería (demo)</h3>
+          <div class="gallery" aria-label="Galería de recursos">
+            <div class="thumb" title="Infografía 1"></div>
+            <div class="thumb" title="AR en campus"></div>
+            <div class="thumb" title="Cápsula YouTube"></div>
+            <div class="thumb" title="Tips TikTok"></div>
+            <div class="thumb" title="Taller presencial"></div>
+            <div class="thumb" title="Encuesta pre/post"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSIONES / IMPACTO -->
+  <section id="impacto">
+    <div class="container">
+      <h2>Conclusiones e Impacto</h2>
+      <p class="subtitle">Resultados esperados, contribución a ODS y reflexión ética.</p>
+      <div class="two">
+        <div class="card" style="padding:18px">
+          <h3>Resultados medibles (ejemplos)</h3>
+          <table class="table">
+            <thead><tr><th>Resultado</th><th>Indicador</th></tr></thead>
+            <tbody>
+              <tr><td>Conciencia ambiental</td><td>Δ conocimiento en encuestas (pre/post)</td></tr>
+              <tr><td>Hábitos sostenibles</td><td>% adopción de acciones (iluminación, standby, movilidad)</td></tr>
+              <tr><td>Alcance digital</td><td>Impresiones, engagement y watch time</td></tr>
+            </tbody>
+          </table>
+          <h3 style="margin-top:14px">Reflexión ética</h3>
+          <p>La tecnología amplifica el impacto educativo siempre que respete la privacidad, la accesibilidad y la veracidad. La comunicación responsable es clave para una transición energética justa e inclusiva.</p>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Contribución a la Agenda 2030</h3>
+          <ul class="list">
+            <li><strong>ODS 7</strong>: alfabetización energética y difusión de renovables.</li>
+            <li><strong>ODS 4</strong>: educación de calidad mediante contenidos accesibles.</li>
+            <li><strong>ODS 13</strong>: acción por el clima vía cambios de conducta.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <div class="container">
+      <h2>Equipo</h2>
+      <p class="subtitle">Cultura Digital · UDLAP</p>
+      <div class="two">
+        <div class="card" style="padding:18px">
+          <ul class="list">
+            <li><strong>Diego Cifuentes Hernández</strong> — Investigación y datos</li>
+            <li><strong>Iñigo Iglesias Suárez</strong> — Comunicación y producción de medios</li>
+            <li><strong>Joaquín Janeiro Velázquez</strong> — Diseño y contenidos</li>
+            <li><strong>Moisés Morales Mestre</strong> — Estrategia y operaciones</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Créditos</h3>
+          <p>Curso: <strong>Cultura Digital</strong> — Universidad de las Américas Puebla (UDLAP)</p>
+          <p>Licencia del sitio: <span class="license">CC BY‑NC‑SA 4.0</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <h2>Contáctanos</h2>
+      <p class="subtitle">¿Tienes ideas, propuestas o quieres colaborar? Escríbenos.</p>
+      <div class="two">
+        <div class="card" style="padding:18px">
+          <form class="form" onsubmit="event.preventDefault(); alert('¡Gracias! Tu mensaje fue recibido (demo).');">
+            <input aria-label="Nombre" required placeholder="Nombre" />
+            <input aria-label="Email" type="email" required placeholder="Email" />
+            <select aria-label="Motivo">
+              <option>Colaboración</option>
+              <option>Prensa</option>
+              <option>Datos/Recursos</option>
+              <option>Otro</option>
+            </select>
+            <textarea aria-label="Mensaje" rows="5" required placeholder="Escribe tu mensaje..." ></textarea>
+            <label style="display:flex; gap:8px; align-items:center; font-size:14px; color:var(--muted)">
+              <input type="checkbox" required/> Acepto el aviso de privacidad y el uso de cookies.
+            </label>
+            <button class="btn btn-primary" type="submit">Enviar</button>
+            <small>Protección anti‑spam: este formulario utiliza un <em>honeypot</em> invisible (demo).</small>
+          </form>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Información</h3>
+          <p>Email: <a href="mailto:contacto@educarconenergia.org">contacto@educarconenergia.org</a> (demo)</p>
+          <p>Redes: IG · TikTok · YouTube · X — <em>@EducarConEnergia</em> (demo)</p>
+          <p>Ubicación: UDLAP, San Andrés Cholula, Puebla, México.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container grid-3">
+      <div>
+        © 2025 Educar con Energía — Proyecto académico sin fines de lucro. <br />Licencia <strong>CC BY‑NC‑SA 4.0</strong>. 
+      </div>
+      <div>
+        <a href="#investigacion">Investigación</a><br/>
+        <a href="#propuesta">Propuesta</a><br/>
+        <a href="#etica">Ética</a>
+      </div>
+      <div>
+        <a href="#difusion">Difusión</a><br/>
+        <a href="#impacto">Conclusiones</a><br/>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie banner (demo) -->
+  <div class="cookie" id="cookie">
+    <p><strong>Cookies:</strong> Usamos cookies esenciales para mejorar la experiencia (demo). Consulta el aviso de privacidad. Puedes aceptar o rechazar.</p>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="dismissCookie()">Rechazar</button>
+      <button class="btn btn-primary" onclick="acceptCookie()">Aceptar</button>
+    </div>
+  </div>
+
+  <script>
+    function acceptCookie(){ localStorage.setItem('cookie-ok','1'); document.getElementById('cookie').style.display='none'; }
+    function dismissCookie(){ localStorage.setItem('cookie-ok','0'); document.getElementById('cookie').style.display='none'; }
+    (function(){ if(localStorage.getItem('cookie-ok')!==null){ document.getElementById('cookie').style.display='none'; } })();
+  </script>
+</body>
+</html>
